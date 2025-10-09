@@ -1,0 +1,314 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Input Section */
+.input-section {
+    padding: 40px 30px;
+    background: #f8f9fa;
+}
+
+.input-section h2 {
+    color: #495057;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+    text-align: center;
+}
+
+#projectionForm {
+    display: grid;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    padding: 12px 15px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background: white;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.calculate-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.calculate-btn:active {
+    transform: translateY(0);
+}
+
+/* Results Section */
+.results-section {
+    padding: 40px 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Summary Section */
+.summary-section {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.summary-section h2 {
+    color: #495057;
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+}
+
+#summaryContent {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card h3 {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-card .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #667eea;
+}
+
+/* Table Section */
+.table-section {
+    margin-bottom: 30px;
+}
+
+.table-section h2 {
+    color: #495057;
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+}
+
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+#projectionTable {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+#projectionTable thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#projectionTable th,
+#projectionTable td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+#projectionTable th {
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#projectionTable tbody tr {
+    border-bottom: 1px solid #dee2e6;
+    transition: background-color 0.2s;
+}
+
+#projectionTable tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+#projectionTable tbody tr:last-child {
+    border-bottom: none;
+}
+
+#projectionTable td {
+    font-size: 0.95rem;
+}
+
+#projectionTable td:first-child {
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* Chart Section */
+.chart-section {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.chart-section h2 {
+    color: #495057;
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+}
+
+.chart-container {
+    position: relative;
+    height: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .input-section h2,
+    .summary-section h2,
+    .table-section h2,
+    .chart-section h2 {
+        font-size: 1.4rem;
+    }
+
+    #projectionForm {
+        grid-template-columns: 1fr;
+    }
+
+    #projectionTable {
+        font-size: 0.85rem;
+    }
+
+    #projectionTable th,
+    #projectionTable td {
+        padding: 8px 10px;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    header {
+        padding: 30px 20px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .input-section,
+    .results-section {
+        padding: 20px;
+    }
+
+    .summary-card .value {
+        font-size: 1.5rem;
+    }
+
+    #projectionTable {
+        font-size: 0.75rem;
+    }
+
+    #projectionTable th,
+    #projectionTable td {
+        padding: 6px 8px;
+    }
+}

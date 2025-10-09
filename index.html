@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Video Posting Growth Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dynamic Video Posting Growth Calculator</h1>
+            <p>Project video posting growth across Instagram and X (Twitter)</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Configure Your Projection</h2>
+            <form id="projectionForm">
+                <div class="form-group">
+                    <label for="igAccounts">New Instagram Accounts per Day:</label>
+                    <input type="number" id="igAccounts" min="0" value="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="igVideos">Videos per Instagram Account:</label>
+                    <input type="number" id="igVideos" min="0" step="0.1" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="xAccounts">New X Accounts per Day:</label>
+                    <input type="number" id="xAccounts" min="0" value="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="xVideos">Videos per X Account:</label>
+                    <input type="number" id="xVideos" min="0" step="0.1" value="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalDays">Total Number of Days to Project:</label>
+                    <input type="number" id="totalDays" min="1" max="365" value="30" required>
+                </div>
+
+                <button type="submit" class="calculate-btn">Calculate Projection</button>
+            </form>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section hidden">
+            <!-- Summary Section -->
+            <div class="summary-section">
+                <h2>Projection Summary</h2>
+                <div id="summaryContent"></div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="table-section">
+                <h2>Day-by-Day Breakdown</h2>
+                <div class="table-container">
+                    <table id="projectionTable">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Daily Instagram Videos</th>
+                                <th>Daily X Videos</th>
+                                <th>Total Daily Videos</th>
+                                <th>Cumulative Total Videos</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Dynamic content will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-section">
+                <h2>Growth Visualization</h2>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
