@@ -1,35 +1,42 @@
 // Initialize chart variable
 let growthChart = null;
 
-// Main calculation function
-document.getElementById('projectionForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    calculateProjection();
-});
+// Debounce function to limit how often calculations run
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
 
+// Main calculation function
 function calculateProjection() {
     // Get input values
-    const A_ig = parseFloat(document.getElementById('igAccounts').value);
-    const V_ig = parseFloat(document.getElementById('igVideos').value);
-    const A_x = parseFloat(document.getElementById('xAccounts').value);
-    const V_x = parseFloat(document.getElementById('xVideos').value);
-    const totalDays = parseInt(document.getElementById('totalDays').value);
+    const A_ig = parseFloat(document.getElementById('igAccounts').value) || 0;
+    const V_ig = parseFloat(document.getElementById('igVideos').value) || 0;
+    const A_x = parseFloat(document.getElementById('xAccounts').value) || 0;
+    const V_x = parseFloat(document.getElementById('xVideos').value) || 0;
+    const totalDays = parseInt(document.getElementById('totalDays').value) || 30;
 
-    // Validate inputs
-    if (isNaN(A_ig) || isNaN(V_ig) || isNaN(A_x) || isNaN(V_x) || isNaN(totalDays)) {
-        alert('Please fill in all fields with valid numbers');
-        return;
-    }
+    // Ensure totalDays is within bounds
+    const validDays = Math.min(Math.max(totalDays, 1), 365);
 
     // Calculate projections
-    const projectionData = calculateDailyProjections(A_ig, V_ig, A_x, V_x, totalDays);
+    const projectionData = calculateDailyProjections(A_ig, V_ig, A_x, V_x, validDays);
 
     // Display results
-    showResults();
-    displaySummary(projectionData, totalDays);
+    displaySummary(projectionData, validDays);
     displayTable(projectionData);
     displayChart(projectionData);
 }
+
+// Create debounced version of calculate function (300ms delay)
+const debouncedCalculate = debounce(calculateProjection, 300);
 
 function calculateDailyProjections(A_ig, V_ig, A_x, V_x, totalDays) {
     const data = [];
@@ -69,20 +76,14 @@ function calculateCumulativeVideos(A, V, days) {
     return (A * V * days * (days + 1)) / 2;
 }
 
-function showResults() {
-    document.getElementById('resultsSection').classList.remove('hidden');
-    // Smooth scroll to results
-    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
-}
-
 function displaySummary(data, totalDays) {
     const lastDay = data[data.length - 1];
 
     // Get input values for cumulative calculations
-    const A_ig = parseFloat(document.getElementById('igAccounts').value);
-    const V_ig = parseFloat(document.getElementById('igVideos').value);
-    const A_x = parseFloat(document.getElementById('xAccounts').value);
-    const V_x = parseFloat(document.getElementById('xVideos').value);
+    const A_ig = parseFloat(document.getElementById('igAccounts').value) || 0;
+    const V_ig = parseFloat(document.getElementById('igVideos').value) || 0;
+    const A_x = parseFloat(document.getElementById('xAccounts').value) || 0;
+    const V_x = parseFloat(document.getElementById('xVideos').value) || 0;
 
     // Calculate cumulative totals using the formula
     const cumulativeIG = calculateCumulativeVideos(A_ig, V_ig, totalDays);
@@ -314,8 +315,33 @@ function formatNumber(num) {
     return Math.round(num).toLocaleString('en-US');
 }
 
-// Initialize with sample calculation on page load
+// Setup input listeners and initialize
+function setupInputListeners() {
+    // Get all input elements
+    const inputs = [
+        'igAccounts',
+        'igVideos',
+        'xAccounts',
+        'xVideos',
+        'totalDays'
+    ];
+
+    // Add event listeners to each input
+    inputs.forEach(inputId => {
+        const element = document.getElementById(inputId);
+        if (element) {
+            // Listen for both 'input' (as user types) and 'change' (when field loses focus)
+            element.addEventListener('input', debouncedCalculate);
+            element.addEventListener('change', debouncedCalculate);
+        }
+    });
+}
+
+// Initialize when DOM is ready
 window.addEventListener('DOMContentLoaded', function() {
-    // Optional: Auto-calculate with default values on page load
-    // calculateProjection();
+    // Setup input listeners
+    setupInputListeners();
+
+    // Calculate with default values on page load
+    calculateProjection();
 });
