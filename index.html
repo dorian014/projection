@@ -15,44 +15,63 @@
             <p>Project video posting growth across Instagram and X (Twitter)</p>
         </header>
 
-        <!-- Input Section -->
-        <section class="input-section">
-            <h2>Configure Your Projection</h2>
+        <!-- Compact Configuration Section -->
+        <section class="config-section">
             <form id="projectionForm">
-                <div class="form-group">
-                    <label for="igAccounts">New Instagram Accounts per Day:</label>
-                    <input type="number" id="igAccounts" min="0" value="10" required>
-                </div>
+                <div class="config-grid">
+                    <div class="config-group">
+                        <h3>Instagram</h3>
+                        <div class="config-inputs">
+                            <div class="compact-input">
+                                <label for="igAccounts">Accounts/Day</label>
+                                <input type="number" id="igAccounts" min="0" value="10" required>
+                            </div>
+                            <div class="compact-input">
+                                <label for="igVideos">Videos/Account</label>
+                                <input type="number" id="igVideos" min="0" step="0.1" value="1" required>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="form-group">
-                    <label for="igVideos">Videos per Instagram Account:</label>
-                    <input type="number" id="igVideos" min="0" step="0.1" value="1" required>
-                </div>
+                    <div class="config-group">
+                        <h3>X (Twitter)</h3>
+                        <div class="config-inputs">
+                            <div class="compact-input">
+                                <label for="xAccounts">Accounts/Day</label>
+                                <input type="number" id="xAccounts" min="0" value="5" required>
+                            </div>
+                            <div class="compact-input">
+                                <label for="xVideos">Videos/Account</label>
+                                <input type="number" id="xVideos" min="0" step="0.1" value="2" required>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="form-group">
-                    <label for="xAccounts">New X Accounts per Day:</label>
-                    <input type="number" id="xAccounts" min="0" value="5" required>
+                    <div class="config-group">
+                        <h3>Projection</h3>
+                        <div class="config-inputs">
+                            <div class="compact-input">
+                                <label for="totalDays">Days</label>
+                                <input type="number" id="totalDays" min="1" max="365" value="30" required>
+                            </div>
+                            <button type="submit" class="calculate-btn">Calculate</button>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="form-group">
-                    <label for="xVideos">Videos per X Account:</label>
-                    <input type="number" id="xVideos" min="0" step="0.1" value="2" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="totalDays">Total Number of Days to Project:</label>
-                    <input type="number" id="totalDays" min="1" max="365" value="30" required>
-                </div>
-
-                <button type="submit" class="calculate-btn">Calculate Projection</button>
             </form>
         </section>
 
         <!-- Results Section -->
         <section id="resultsSection" class="results-section hidden">
+            <!-- Chart Section (Main Focus) -->
+            <div class="chart-section">
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
             <!-- Summary Section -->
             <div class="summary-section">
-                <h2>Projection Summary</h2>
                 <div id="summaryContent"></div>
             </div>
 
@@ -74,14 +93,6 @@
                             <!-- Dynamic content will be inserted here -->
                         </tbody>
                     </table>
-                </div>
-            </div>
-
-            <!-- Chart Section -->
-            <div class="chart-section">
-                <h2>Growth Visualization</h2>
-                <div class="chart-container">
-                    <canvas id="growthChart"></canvas>
                 </div>
             </div>
         </section>
