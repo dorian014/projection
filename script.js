@@ -30,7 +30,6 @@ function calculateProjection() {
     const projectionData = calculateDailyProjections(A_ig, V_ig, A_x, V_x, validDays);
 
     // Display results
-    displaySummary(projectionData, validDays);
     displayTable(projectionData);
     displayChart(projectionData);
 }
@@ -51,11 +50,16 @@ function calculateDailyProjections(A_ig, V_ig, A_x, V_x, totalDays) {
         const totalXAccounts = A_x * day;
         const dailyXVideos = totalXAccounts * V_x;
 
-        // Total daily videos
+        // Total daily videos (sum of both platforms)
         const totalDailyVideos = dailyIGVideos + dailyXVideos;
 
         // Update cumulative total
         cumulativeTotal += totalDailyVideos;
+
+        // Debug log for first 3 days to verify calculations
+        if (day <= 3) {
+            console.log(`Day ${day}: IG=${dailyIGVideos}, X=${dailyXVideos}, Total=${totalDailyVideos} (should be ${dailyIGVideos + dailyXVideos})`);
+        }
 
         data.push({
             day: day,
@@ -69,47 +73,6 @@ function calculateDailyProjections(A_ig, V_ig, A_x, V_x, totalDays) {
     }
 
     return data;
-}
-
-function calculateCumulativeVideos(A, V, days) {
-    // Using the formula: (A * V * days * (days + 1)) / 2
-    return (A * V * days * (days + 1)) / 2;
-}
-
-function displaySummary(data, totalDays) {
-    const lastDay = data[data.length - 1];
-
-    // Get input values for cumulative calculations
-    const A_ig = parseFloat(document.getElementById('igAccounts').value) || 0;
-    const V_ig = parseFloat(document.getElementById('igVideos').value) || 0;
-    const A_x = parseFloat(document.getElementById('xAccounts').value) || 0;
-    const V_x = parseFloat(document.getElementById('xVideos').value) || 0;
-
-    // Calculate cumulative totals using the formula
-    const cumulativeIG = calculateCumulativeVideos(A_ig, V_ig, totalDays);
-    const cumulativeX = calculateCumulativeVideos(A_x, V_x, totalDays);
-    const grandTotal = cumulativeIG + cumulativeX;
-
-    const summaryHTML = `
-        <div class="summary-card">
-            <h3>Projection Period</h3>
-            <div class="value">${totalDays} Days</div>
-        </div>
-        <div class="summary-card">
-            <h3>Total Instagram Videos</h3>
-            <div class="value">${formatNumber(cumulativeIG)}</div>
-        </div>
-        <div class="summary-card">
-            <h3>Total X Videos</h3>
-            <div class="value">${formatNumber(cumulativeX)}</div>
-        </div>
-        <div class="summary-card">
-            <h3>Grand Total Videos</h3>
-            <div class="value">${formatNumber(grandTotal)}</div>
-        </div>
-    `;
-
-    document.getElementById('summaryContent').innerHTML = summaryHTML;
 }
 
 function displayTable(data) {
@@ -158,47 +121,51 @@ function displayChart(data) {
         growthChart.destroy();
     }
 
-    // Create new chart
+    // Create new chart with stacked area for clarity
     growthChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
             datasets: [
                 {
-                    label: 'Total Daily Videos',
-                    data: dailyData,
-                    borderColor: '#667eea',
-                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
-                    borderWidth: 3,
-                    fill: true,
-                    tension: 0.4,
-                    pointRadius: 4,
-                    pointHoverRadius: 6,
-                    pointBackgroundColor: '#667eea',
-                    pointBorderColor: '#fff',
-                    pointBorderWidth: 2
-                },
-                {
                     label: 'Daily Instagram Videos',
                     data: igData,
                     borderColor: '#E4405F',
-                    backgroundColor: 'rgba(228, 64, 95, 0.1)',
+                    backgroundColor: 'rgba(228, 64, 95, 0.3)',
                     borderWidth: 2,
-                    fill: false,
-                    tension: 0.4,
-                    pointRadius: 3,
-                    pointHoverRadius: 5
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 2,
+                    pointHoverRadius: 4,
+                    order: 2
                 },
                 {
                     label: 'Daily X Videos',
                     data: xData,
                     borderColor: '#1DA1F2',
-                    backgroundColor: 'rgba(29, 161, 242, 0.1)',
+                    backgroundColor: 'rgba(29, 161, 242, 0.3)',
                     borderWidth: 2,
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 2,
+                    pointHoverRadius: 4,
+                    order: 3
+                },
+                {
+                    label: 'Total Daily Videos (IG + X)',
+                    data: dailyData,
+                    borderColor: '#667eea',
+                    backgroundColor: 'transparent',
+                    borderWidth: 3,
                     fill: false,
-                    tension: 0.4,
+                    tension: 0.3,
                     pointRadius: 3,
-                    pointHoverRadius: 5
+                    pointHoverRadius: 5,
+                    pointBackgroundColor: '#667eea',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    borderDash: [5, 5],
+                    order: 1
                 }
             ]
         },
@@ -232,7 +199,7 @@ function displayChart(data) {
                     }
                 },
                 tooltip: {
-                    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                    backgroundColor: 'rgba(0, 0, 0, 0.9)',
                     padding: 12,
                     titleFont: {
                         size: 14
@@ -247,6 +214,15 @@ function displayChart(data) {
                                 label += ': ';
                             }
                             label += formatNumber(context.parsed.y);
+
+                            // Add breakdown for total
+                            if (context.dataset.label && context.dataset.label.includes('Total')) {
+                                const dayIndex = context.dataIndex;
+                                const ig = igData[dayIndex];
+                                const x = xData[dayIndex];
+                                label += ` (IG: ${formatNumber(ig)} + X: ${formatNumber(x)})`;
+                            }
+
                             return label;
                         }
                     }
