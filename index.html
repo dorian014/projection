@@ -11,16 +11,34 @@
 <body>
     <div class="container">
         <header>
-            <h1>Dynamic Video Posting Growth Calculator</h1>
-            <p>Project video posting growth across Instagram and X (Twitter)</p>
+            <div class="header-content">
+                <svg class="logo-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12L3 18.5C3 19.8807 4.11929 21 5.5 21L12 21M3 12L3 5.5C3 4.11929 4.11929 3 5.5 3L12 3M3 12L12 12M21 12L12 12M21 12L21 18.5C21 19.8807 19.8807 21 18.5 21L12 21M21 12L21 5.5C21 4.11929 19.8807 3 18.5 3L12 3M12 3L12 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="7" cy="7" r="1" fill="currentColor"/>
+                    <circle cx="17" cy="7" r="1" fill="currentColor"/>
+                    <circle cx="7" cy="17" r="1" fill="currentColor"/>
+                    <circle cx="17" cy="17" r="1" fill="currentColor"/>
+                </svg>
+                <div>
+                    <h1>Video Growth Projections</h1>
+                    <p>Visualize content scaling across Instagram and X</p>
+                </div>
+            </div>
         </header>
 
         <!-- Compact Configuration Section -->
         <section class="config-section">
             <form id="projectionForm">
                 <div class="config-grid">
-                    <div class="config-group">
-                        <h3>Instagram</h3>
+                    <div class="config-group instagram-group">
+                        <div class="platform-header">
+                            <svg class="platform-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/>
+                            </svg>
+                            <h3>Instagram</h3>
+                        </div>
                         <div class="config-inputs">
                             <div class="compact-input">
                                 <label for="igAccounts">Accounts/Day</label>
@@ -33,8 +51,13 @@
                         </div>
                     </div>
 
-                    <div class="config-group">
-                        <h3>X (Twitter)</h3>
+                    <div class="config-group x-group">
+                        <div class="platform-header">
+                            <svg class="platform-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                            <h3>X Platform</h3>
+                        </div>
                         <div class="config-inputs">
                             <div class="compact-input">
                                 <label for="xAccounts">Accounts/Day</label>
@@ -47,11 +70,16 @@
                         </div>
                     </div>
 
-                    <div class="config-group">
-                        <h3>Projection</h3>
+                    <div class="config-group projection-group">
+                        <div class="platform-header">
+                            <svg class="platform-icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h3>Timeline</h3>
+                        </div>
                         <div class="config-inputs">
                             <div class="compact-input">
-                                <label for="totalDays">Days</label>
+                                <label for="totalDays">Days to Project</label>
                                 <input type="number" id="totalDays" min="1" max="365" value="30" required>
                             </div>
                         </div>
@@ -85,7 +113,6 @@
                                 <th>Daily Instagram Videos</th>
                                 <th>Daily X Videos</th>
                                 <th>Total Daily Videos</th>
-                                <th>Cumulative Total Videos</th>
                             </tr>
                         </thead>
                         <tbody id="tableBody">

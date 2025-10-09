@@ -127,7 +127,6 @@ function displayTable(data) {
                 <td>${formatNumber(row.dailyIGVideos)}</td>
                 <td>${formatNumber(row.dailyXVideos)}</td>
                 <td>${formatNumber(row.totalDailyVideos)}</td>
-                <td>${formatNumber(row.cumulativeTotal)}</td>
             </tr>
         `;
     }
@@ -135,7 +134,7 @@ function displayTable(data) {
     if (data.length > 100) {
         tableHTML += `
             <tr>
-                <td colspan="5" style="text-align: center; font-style: italic; color: #6c757d;">
+                <td colspan="4" style="text-align: center; font-style: italic; color: #b8bcc8;">
                     Showing first 100 days. Full data available in chart.
                 </td>
             </tr>
@@ -151,7 +150,6 @@ function displayChart(data) {
     // Prepare data for chart
     const labels = data.map(d => `Day ${d.day}`);
     const dailyData = data.map(d => d.totalDailyVideos);
-    const cumulativeData = data.map(d => d.cumulativeTotal);
     const igData = data.map(d => d.dailyIGVideos);
     const xData = data.map(d => d.dailyXVideos);
 
@@ -170,10 +168,15 @@ function displayChart(data) {
                     label: 'Total Daily Videos',
                     data: dailyData,
                     borderColor: '#667eea',
-                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
-                    borderWidth: 2,
+                    backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                    borderWidth: 3,
                     fill: true,
-                    tension: 0.4
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
+                    pointBackgroundColor: '#667eea',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2
                 },
                 {
                     label: 'Daily Instagram Videos',
@@ -182,7 +185,9 @@ function displayChart(data) {
                     backgroundColor: 'rgba(228, 64, 95, 0.1)',
                     borderWidth: 2,
                     fill: false,
-                    tension: 0.4
+                    tension: 0.4,
+                    pointRadius: 3,
+                    pointHoverRadius: 5
                 },
                 {
                     label: 'Daily X Videos',
@@ -191,17 +196,9 @@ function displayChart(data) {
                     backgroundColor: 'rgba(29, 161, 242, 0.1)',
                     borderWidth: 2,
                     fill: false,
-                    tension: 0.4
-                },
-                {
-                    label: 'Cumulative Total',
-                    data: cumulativeData,
-                    borderColor: '#764ba2',
-                    backgroundColor: 'rgba(118, 75, 162, 0.1)',
-                    borderWidth: 2,
-                    fill: false,
                     tension: 0.4,
-                    yAxisID: 'y1'
+                    pointRadius: 3,
+                    pointHoverRadius: 5
                 }
             ]
         },
@@ -217,16 +214,21 @@ function displayChart(data) {
                     display: true,
                     text: 'Video Posting Growth Over Time',
                     font: {
-                        size: 16,
+                        size: 18,
                         weight: 'bold'
                     },
-                    color: '#495057'
+                    color: '#ffffff',
+                    padding: { bottom: 20 }
                 },
                 legend: {
                     position: 'top',
                     labels: {
                         usePointStyle: true,
-                        padding: 15
+                        padding: 15,
+                        color: '#b8bcc8',
+                        font: {
+                            size: 12
+                        }
                     }
                 },
                 tooltip: {
@@ -259,10 +261,18 @@ function displayChart(data) {
                         font: {
                             size: 14,
                             weight: 'bold'
-                        }
+                        },
+                        color: '#b8bcc8'
                     },
                     grid: {
-                        display: false
+                        color: 'rgba(255, 255, 255, 0.05)',
+                        drawBorder: false
+                    },
+                    ticks: {
+                        color: '#b8bcc8',
+                        font: {
+                            size: 11
+                        }
                     }
                 },
                 y: {
@@ -274,32 +284,18 @@ function displayChart(data) {
                         font: {
                             size: 14,
                             weight: 'bold'
-                        }
+                        },
+                        color: '#b8bcc8'
                     },
                     grid: {
-                        color: 'rgba(0, 0, 0, 0.05)'
+                        color: 'rgba(255, 255, 255, 0.05)',
+                        drawBorder: false
                     },
                     ticks: {
-                        callback: function(value) {
-                            return formatNumber(value);
-                        }
-                    }
-                },
-                y1: {
-                    display: true,
-                    position: 'right',
-                    title: {
-                        display: true,
-                        text: 'Cumulative Videos',
+                        color: '#b8bcc8',
                         font: {
-                            size: 14,
-                            weight: 'bold'
-                        }
-                    },
-                    grid: {
-                        drawOnChartArea: false
-                    },
-                    ticks: {
+                            size: 11
+                        },
                         callback: function(value) {
                             return formatNumber(value);
                         }
