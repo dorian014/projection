@@ -121,7 +121,7 @@ function displayChart(data) {
         growthChart.destroy();
     }
 
-    // Create new chart with stacked area for clarity
+    // Create new chart
     growthChart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -131,41 +131,37 @@ function displayChart(data) {
                     label: 'Daily Instagram Videos',
                     data: igData,
                     borderColor: '#E4405F',
-                    backgroundColor: 'rgba(228, 64, 95, 0.3)',
+                    backgroundColor: 'rgba(228, 64, 95, 0.2)',
                     borderWidth: 2,
-                    fill: true,
+                    fill: false,
                     tension: 0.3,
-                    pointRadius: 2,
-                    pointHoverRadius: 4,
-                    order: 2
+                    pointRadius: 3,
+                    pointHoverRadius: 5
                 },
                 {
                     label: 'Daily X Videos',
                     data: xData,
                     borderColor: '#1DA1F2',
-                    backgroundColor: 'rgba(29, 161, 242, 0.3)',
+                    backgroundColor: 'rgba(29, 161, 242, 0.2)',
                     borderWidth: 2,
-                    fill: true,
+                    fill: false,
                     tension: 0.3,
-                    pointRadius: 2,
-                    pointHoverRadius: 4,
-                    order: 3
+                    pointRadius: 3,
+                    pointHoverRadius: 5
                 },
                 {
                     label: 'Total Daily Videos (IG + X)',
                     data: dailyData,
                     borderColor: '#667eea',
-                    backgroundColor: 'transparent',
+                    backgroundColor: 'rgba(102, 126, 234, 0.1)',
                     borderWidth: 3,
-                    fill: false,
+                    fill: true,
                     tension: 0.3,
-                    pointRadius: 3,
-                    pointHoverRadius: 5,
+                    pointRadius: 4,
+                    pointHoverRadius: 6,
                     pointBackgroundColor: '#667eea',
                     pointBorderColor: '#fff',
-                    pointBorderWidth: 2,
-                    borderDash: [5, 5],
-                    order: 1
+                    pointBorderWidth: 2
                 }
             ]
         },
@@ -214,15 +210,6 @@ function displayChart(data) {
                                 label += ': ';
                             }
                             label += formatNumber(context.parsed.y);
-
-                            // Add breakdown for total
-                            if (context.dataset.label && context.dataset.label.includes('Total')) {
-                                const dayIndex = context.dataIndex;
-                                const ig = igData[dayIndex];
-                                const x = xData[dayIndex];
-                                label += ` (IG: ${formatNumber(ig)} + X: ${formatNumber(x)})`;
-                            }
-
                             return label;
                         }
                     }
